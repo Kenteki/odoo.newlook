@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- List View -->
+    <record id="view_newlook_inventory_tree" model="ir.ui.view">
+        <field name="name">newlook.inventory.list</field>
+        <field name="model">newlook.inventory</field>
+        <field name="arch" type="xml">
+            <list string="NewLook Inventories">
+                <field name="name"/>
+                <field name="total_items"/>
+                <field name="field_count"/>
+                <field name="imported_at"/>
+                <field name="last_synced"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_newlook_inventory_form" model="ir.ui.view">
+        <field name="name">newlook.inventory.form</field>
+        <field name="model">newlook.inventory</field>
+        <field name="arch" type="xml">
+            <form string="NewLook Inventory">
+                <header>
+                    <button name="action_refresh_data"
+                            string="Refresh Data"
+                            type="object"
+                            class="oe_highlight"
+                            help="Re-import data from NewLook using the same API token"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="inventory_id"/>
+                            <field name="total_items"/>
+                            <field name="field_count"/>
+                        </group>
+                        <group>
+                            <field name="imported_at"/>
+                            <field name="last_synced"/>
+                            <field name="api_token" password="True"/>
+                        </group>
+                    </group>
+                    <group string="Description">
+                        <field name="description" nolabel="1"/>
+                    </group>
+                    <notebook>
+                        <page string="Fields" name="fields">
+                            <field name="field_ids">
+                                <list string="Fields">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="field_type"/>
+                                    <field name="number_average" string="Avg" optional="hide"/>
+                                    <field name="number_min" string="Min" optional="hide"/>
+                                    <field name="number_max" string="Max" optional="hide"/>
+                                    <field name="number_count" string="Count" optional="hide"/>
+                                    <field name="text_unique_count" string="Unique Values" optional="hide"/>
+                                </list>
+                                <form string="Field Details">
+                                    <sheet>
+                                        <group>
+                                            <field name="name"/>
+                                            <field name="field_type"/>
+                                        </group>
+                                        <group string="Number Statistics" invisible="field_type != 'number'">
+                                            <group>
+                                                <field name="number_average"/>
+                                                <field name="number_min"/>
+                                            </group>
+                                            <group>
+                                                <field name="number_max"/>
+                                                <field name="number_count"/>
+                                            </group>
+                                        </group>
+                                        <group string="Text Statistics" invisible="field_type == 'number'">
+                                            <field name="text_unique_count"/>
+                                            <field name="text_popular_values" nolabel="1" widget="text"/>
+                                        </group>
+                                    </sheet>
+                                </form>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_newlook_inventory" model="ir.actions.act_window">
+        <field name="name">Inventories</field>
+        <field name="res_model">newlook.inventory</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No inventories imported yet
+            </p>
+            <p>
+                Click the "Import Inventory" button to import data from NewLook.
+            </p>
+        </field>
+    </record>
+</odoo>

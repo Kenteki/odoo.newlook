@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- List View -->
+    <record id="view_newlook_field_tree" model="ir.ui.view">
+        <field name="name">newlook.field.list</field>
+        <field name="model">newlook.field</field>
+        <field name="arch" type="xml">
+            <list string="Fields">
+                <field name="name"/>
+                <field name="field_type"/>
+                <field name="inventory_id"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_newlook_field" model="ir.actions.act_window">
+        <field name="name">Fields</field>
+        <field name="res_model">newlook.field</field>
+        <field name="view_mode">list</field>
+    </record>
+</odoo>

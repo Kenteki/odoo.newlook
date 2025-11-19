@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Wizard Form View -->
+    <record id="view_import_inventory_wizard_form" model="ir.ui.view">
+        <field name="name">newlook.import.wizard.form</field>
+        <field name="model">newlook.import.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Import Inventory from NewLook">
+                <group>
+                    <group>
+                        <field name="api_token" placeholder="Paste your API token here"/>
+                    </group>
+                    <group>
+                        <field name="api_url"/>
+                    </group>
+                </group>
+                <group>
+                    <div class="alert alert-info" role="alert">
+                        <p><strong>How to get an API token:</strong></p>
+                        <ol>
+                            <li>Log in to NewLook</li>
+                            <li>Navigate to your inventory</li>
+                            <li>Click on the "API" tab</li>
+                            <li>Generate a new API token</li>
+                            <li>Copy the token and paste it above</li>
+                        </ol>
+                    </div>
+                </group>
+                <footer>
+                    <button name="action_import" string="Import" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Wizard Action -->
+    <record id="action_import_inventory_wizard" model="ir.actions.act_window">
+        <field name="name">Import Inventory</field>
+        <field name="res_model">newlook.import.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

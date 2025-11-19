@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_newlook_inventory_user,newlook.inventory.user,model_newlook_inventory,base.group_user,1,1,1,1
+access_newlook_field_user,newlook.field.user,model_newlook_field,base.group_user,1,1,1,1
+access_newlook_import_wizard,newlook.import.wizard,model_newlook_import_wizard,base.group_user,1,1,1,1
